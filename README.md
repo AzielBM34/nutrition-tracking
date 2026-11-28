@@ -4,7 +4,7 @@ A Java command-line tool for logging food and tracking calories, macros, sugar, 
 
 ## The Problem
 
-Most nutrition apps focus on calories and macros and bury sodium, potassium, and sugar. Those three affect how you feel and look, so I wanted a simple tool that logs food quickly and shows all seven nutrients against daily targets.
+Most nutrition apps focus on calories and macros and don't track sodium, potassium, and sugar. Those three affect how you feel and look. I decided to creat a simple tool that logs food quickly and shows all seven nutrients against daily targets.
 
 ## How It Works
 
@@ -14,7 +14,7 @@ The menu in `Main` talks to `DailyLog` (today's entries and totals) and `Goals` 
 
 ## Tech Stack
 
-- **Language:** Java (requires JDK 25 or newer, because the code uses `IO.println` and `IO.readln`)
+- **Language:** Java (requires JDK 25 or newer, because the code uses `IO`)
 - **Libraries:** none, standard library only
 - **Tools:** IntelliJ IDEA, Git, GitHub
 - **Data storage:** plain-text CSV files, created on first run and git-ignored
