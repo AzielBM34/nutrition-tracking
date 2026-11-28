@@ -1,61 +1,82 @@
 # Nutrition Tracker
 
-A Java command-line tool for logging food and tracking macros, sugar, sodium, and potassium against daily goals.
+A Java command-line tool for logging food and tracking calories, macros, sugar, sodium, and potassium against daily goals.
 
-## Project Goal
+## The Problem
 
-Most nutrition apps focus on calories and bury or paywall micronutrients like sodium, potassium, and sugar. I want a lightweight tool that lets me log foods quickly, set daily targets, and see how much I have left each day.
+Most nutrition apps focus on calories and macros and bury sodium, potassium, and sugar. Those three affect how you feel and look, so I wanted a simple tool that logs food quickly and shows all seven nutrients against daily targets.
 
-## MVP Scope
+## How It Works
 
-Version 1.0 includes:
-- Add a food entry (name, calories, protein, carbs, fat, sugar, sodium, potassium)
-- View today's totals for every nutrient
-- Set and save daily goals
-- Show remaining amounts against each goal (limits for sugar and sodium, minimum targets for potassium and protein)
-- Save and load data from CSV files between runs
+The menu in `Main` talks to `DailyLog` (today's entries and totals) and `Goals` (daily targets). `EntryStorage` saves and loads both as CSV files in `data/`.
 
-## Future Plans (V2.0+)
-
-- Saved list of frequently eaten foods for quick logging
-- Edit or delete past entries
-- Weekly summaries and averages
-- Warnings when a limit is exceeded
-- Export history to CSV
+![System diagram](docs/system-diagram.png)
 
 ## Tech Stack
 
-- **Language:** Java 17
-- **Libraries:** none external, only the Java standard library ( `java.time.LocalDate`, `ArrayList`)
-- **Storage:** CSV files (`entries.csv`, `goals.csv`)
-- **Version control:** Git and GitHub
+- **Language:** Java (requires JDK 25 or newer, because the code uses `IO.println` and `IO.readln`)
+- **Libraries:** none, standard library only
+- **Tools:** IntelliJ IDEA, Git, GitHub
+- **Data storage:** plain-text CSV files, created on first run and git-ignored
+  - `data/entries.csv`: one line per food (`date,name,calories,protein,carbs,fat,sugar,sodium,potassium`)
+  - `data/goals.csv`: one line of seven daily targets
 
-## Documentation
+## Setup
 
-- [Eisenhower Matrix](docs/eisenhower-matrix.pdf)
-- System Diagram: ![System Diagram](docs/system-diagram.png)
+1. Install JDK 25 or newer and check it with `java -version`.
+2. Clone and enter the repo:
+   ```
+   git clone https://github.com/AzielBM34/nutrition-tracking.git
+   cd nutrition-tracking
+   ```
+3. Compile and run (from the project root, since file paths are relative):
+   ```
+   javac -d out src/*.java
+   java -cp out Main
+   ```
+4. Optional, run the tests:
+   ```
+   javac -d out src/*.java tests/TestRunner.java
+   java -cp out TestRunner
+   ```
 
-## Build Plan
+### Example
 
-1. Repo setup and Main skeleton
-2. FoodEntry class
-3. Menu loop and add-food with validation
-4. DailyLog and daily totals view
-5. CSV persistence for entries
-6. Goals class and set-goals menu
-7. Remaining amounts against goals
-8. Formatting and error handling
-9. Tests, README, and demo prep
+Input (menu choices and prompts):
 
-## How to Run
-
-```bash
-git clone https://github.com/AzielBM34/nutrition-tracking.git
-cd nutrition-tracking
-javac -d out src/*.java
-java -cp out Main
+```
+3  -> set goals (e.g. sodium goal 1500)
+1  -> add food: Soup, 200 cal, 10 g protein, 20 g carbs, 5 g fat, 3 g sugar, 800 mg sodium, 300 mg potassium
+2  -> view today
 ```
 
-## Status
+Output:
 
-In development. Currently on step 1 of the build plan.
+```
+--- Totals vs Goals ---
+Calories: 200.0 / 1800.0 cal (1600.0 left)
+Sugar: 3.0 / 40.0 g (37.0 left)
+Sodium: 800.0 / 500.0 mg (300.0 over)
+Potassium: 300.0 / 3500.0 mg (3200.0 left)
+WARNING: Sodium is at 160% of your goal (300.0 mg over).
+```
+
+## Roadmap
+
+- [x] Project skeleton
+- [x] `FoodEntry` class with validation
+- [x] Menu loop and add-food option
+- [x] `DailyLog` and view-today option
+- [x] Save and load entries (`data/entries.csv`)
+- [x] `Goals` class and set-goals option
+- [x] Show remaining vs goals
+- [x] Edge cases and cleanup
+- [x] Tests (`tests/TestRunner.java`)
+- [x] Schedule feature: over-target warnings
+- [ ] History by date
+- [ ] Weekly averages
+- [ ] Edit and delete entries
+
+## Demo
+
+Video walkthrough: _link coming soon_
