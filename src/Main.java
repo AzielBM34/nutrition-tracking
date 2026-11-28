@@ -25,7 +25,7 @@ public class Main {
                     + " (" + todaysEntries.get(i).getCalories() + " cal)");
         }
 
-        //Goals are null until user sets them, every goal lookup is guarded by flag
+        //Goals are null until user sets them, check before reading from goals object
         if (goals == null) {
             // No goals yet, so show plain totals instead of reading from a goals object that doesn't exist.
             IO.println("\n--- Totals ---");
@@ -45,7 +45,10 @@ public class Main {
             printNutrient("Fat", log.totalFor(today, "fat"), goals.getFat(), "g");
             printNutrient("Sugar", log.totalFor(today, "sugar"), goals.getSugar(), "g");
             printNutrient("Sodium", log.totalFor(today, "sodium"), goals.getSodiumMg(), "mg");
-            printNutrient("Potassium", log.totalFor(today, "potassium"), goals.getPotassiumMg(), "mg");
+            printNutrient("Potassium", log.totalFor(today, "potassium"), goals.getPotassiumMg(),
+                    "mg");
+            printWarnings(log, goals, today);
+
         }
     }
 
@@ -79,6 +82,45 @@ public class Main {
         }
         IO.println(label + ": " + String.format("%.1f", total) + " / "
                 + String.format("%.1f", goal) + " " + unit + " (" + status + ")");
+    }
+
+    //Warnings come after totals so numbers are read first and problems are easy to spot at bottom
+    private static void printWarnings(DailyLog log, Goals goals, LocalDate today) {
+        boolean anyOver = false;
+
+        anyOver = warnIfOver("Calories", log.totalFor(today, "calories"), goals.getCalories(),
+                "cal") || anyOver;
+        anyOver = warnIfOver("Protein", log.totalFor(today, "protein"), goals.getProtein(),
+                "g") || anyOver;
+        anyOver = warnIfOver("Carbs", log.totalFor(today, "carbs"), goals.getCarbs(),
+                "g") || anyOver;
+        anyOver = warnIfOver("Fat", log.totalFor(today, "fat"), goals.getFat(), "g") || anyOver;
+        anyOver = warnIfOver("Sugar", log.totalFor(today, "sugar"), goals.getSugar(),
+                "g") || anyOver;
+        anyOver = warnIfOver("Sodium", log.totalFor(today, "sodium"), goals.getSodiumMg(),
+                "mg") || anyOver;
+        anyOver = warnIfOver("Potassium", log.totalFor(today, "potassium"),
+                goals.getPotassiumMg(), "mg") || anyOver;
+
+        if (!anyOver) {
+            IO.println("\nNo goals exceeded today.");
+        }
+    }
+
+    //Returns true when it printed a warning, so the caller knows whether anything was over
+    private static boolean warnIfOver(String label, double total, double goal, String unit) {
+        if (total <= goal) {
+            return false;
+        }
+        //Goal of 0 would divide by zero in the percentage, so report the amount instead
+        if (goal == 0) {
+            IO.println("WARNING: " + label + " is " + String.format("%.1f", total) + " " + unit + " with a goal of 0.");
+        } else {
+            double percent = total / goal * 100;
+            IO.println("WARNING: " + label + " is at " + String.format("%.0f", percent) + "% of your goal ("
+                    + String.format("%.1f", total - goal) + " " + unit + " over).");
+        }
+        return true;
     }
 
     public static void main(String[] args) {
