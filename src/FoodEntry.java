@@ -56,8 +56,8 @@ public class FoodEntry {
         return potassiumMg;
     }
 
-    //Comma seperate CSV fields, comma insdie food name get split into 2 fields
-    //Replacing with a space keeps every line at 9 fields
+    //Rebuild entry from saved line. Throws IllegalArgumentException if line is damaged,
+    //storage class can skip bad lines instead of crashing on startup
     public String toCSVLine() {
         return date + "," + name.replace(",", " ") + "," + calories + "," + protein + ","
                 + carbs + "," + fat + "," + sugar + "," + sodiumMg + "," + potassiumMg;

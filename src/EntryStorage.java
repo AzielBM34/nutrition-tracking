@@ -19,10 +19,10 @@ public class EntryStorage {
         if (!file.exists()) {
             return entries;
         }
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             String line;
             int lineNumber = 0;
-            while ((line = reader.readLine()) != null) {
+            while ((line = br.readLine()) != null) {
                 lineNumber++;
                 if (line.trim().isEmpty()) {
                     continue;
@@ -41,13 +41,13 @@ public class EntryStorage {
         return entries;
     }
 
-    //Appends 1 line, doesnt rewrite file, earlier entries not lost if somethign fails
+    //Appends 1 line, doesnt rewrite file, earlier entries not lost if something fails
     public static void saveEntry(FoodEntry entry) {
         //Data folder may not exist if someone clones the repo without it
         new File(DATA_FOLDER).mkdirs();
 
-        try (PrintWriter writer = new PrintWriter(new FileWriter(ENTRIES_FILE, true))) {
-            writer.println(entry.toCSVLine());
+        try (PrintWriter pw = new PrintWriter(new FileWriter(ENTRIES_FILE, true))) {
+            pw.println(entry.toCSVLine());
         } catch (IOException e) {
             IO.println("Could not save entry to " + ENTRIES_FILE + ": " + e.getMessage());
         }

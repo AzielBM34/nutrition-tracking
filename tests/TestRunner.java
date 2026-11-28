@@ -15,7 +15,7 @@ public class TestRunner {
         IO.println("\n" + passed + " passed, " + failed + " failed");
     }
 
-    public static void check(String testName, boolean condition) {
+    private static void check(String testName, boolean condition) {
         if (condition) {
             passed++;
             IO.println("PASS: " + testName);
@@ -73,5 +73,19 @@ public class TestRunner {
             threw = true;
         }
         check("Damaged CSV line is rejected", threw);
+    }
+
+    private static void testGoalsRoundTripAndNegativeRejected() {
+        Goals original = new Goals(1800, 175, 255, 80, 40, 1500, 3500);
+        Goals loaded = Goals.fromCSVLine(original.toCSVLine());
+        check("Goals round trip keeps sodium", loaded.getSodiumMg() == 1500);
+
+        boolean threw = false;
+        try {
+            new Goals(-1, 0, 0, 0, 0, 0, 0);
+        } catch (IllegalArgumentException e) {
+            threw = true;
+        }
+        check("Negative goal is rejected", threw);
     }
 }

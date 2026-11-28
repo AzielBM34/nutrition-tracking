@@ -19,12 +19,13 @@ public class DailyLog {
         }
         return matches;
     }
+
     //One loop for every nutrient, adding a new nutrient later means one new case, not new method.
     public double totalFor(LocalDate date, String nutrient) {
-        ArrayList<FoodEntry> todaysEntries = getEntriesFor(date);
+        ArrayList<FoodEntry> entriesForDate = getEntriesFor(date);
         double total = 0;
-        for (int i = 0; i < todaysEntries.size(); i++) {
-            FoodEntry entry = todaysEntries.get(i);
+        for (int i = 0; i < entriesForDate.size(); i++) {
+            FoodEntry entry = entriesForDate.get(i);
             switch (nutrient) {
                 case "calories":
                     total += entry.getCalories();
