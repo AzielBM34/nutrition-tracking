@@ -11,6 +11,7 @@ public class TestRunner {
         testCsvRoundTrip();
         testTotalsOnlyCountTheGivenDate();
         testFromCSVLineRejectsDamagedLine();
+        testGoalsRoundTripAndNegativeRejected();
 
         IO.println("\n" + passed + " passed, " + failed + " failed");
     }
