@@ -79,4 +79,4 @@ WARNING: Sodium is at 160% of your goal (300.0 mg over).
 
 ## Demo
 
-Video walkthrough: _link coming soon_
+Video walkthrough: https://www.youtube.com/watch?v=ImoqwSzOsl4
