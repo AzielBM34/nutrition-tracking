@@ -23,7 +23,7 @@ The menu in `Main` talks to `DailyLog` (today's entries and totals) and `Goals` 
 
 ## Setup
 
-1. Install JDK 25 or newer and check it with `java -version`.
+1. Install JDK 25 or newer and check it with `java -version`. If `javac` is not recognized, the JDK's `bin` folder is not on your PATH.
 2. Clone and enter the repo:
    ```
    git clone https://github.com/AzielBM34/nutrition-tracking.git
